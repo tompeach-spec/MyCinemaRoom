@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Fit Finder — MyCinemaRoom</title>
+<meta name="description" content="Enter your room's width, depth, and height to find every screen size and projector throw type that will actually fit.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo">MYCINEMA<span>ROOM</span></div>
+    <nav class="main">
+      <a href="room-layout.html" class="active">1. Room Fit</a>
+      <a href="../index.html#calculator">2. Throw Distance</a>
+      <a href="cost-calculator.html">3. Gear &amp; Budget</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Tool 03 — Live</div>
+      <h1>What screen and projector<br>combo actually fits your room?</h1>
+      <p class="lede">Enter your room's width, depth, and ceiling height. We'll check every common screen size against every throw type and show you what's genuinely installable — not just what's popular.</p>
+
+      <div class="calc-shell">
+        <div class="calc-inputs">
+          <h3>Units</h3>
+          <div class="unit-toggle">
+            <button id="unitFt">Feet</button>
+            <button id="unitM" class="active">Meters</button>
+          </div>
+
+          <h3 style="margin-top:28px;">Room dimensions</h3>
+          <div class="field">
+            <label for="roomWidth" id="roomWidthLabel">Screen wall width (m)</label>
+            <input type="number" id="roomWidth" value="4" min="2" max="20" step="0.1">
+            <div class="hint">The wall the screen mounts on, side to side.</div>
+          </div>
+          <div class="field">
+            <label for="roomDepth" id="roomDepthLabel">Room depth (m)</label>
+            <input type="number" id="roomDepth" value="6" min="2" max="25" step="0.1">
+            <div class="hint">Screen wall to the back wall.</div>
+          </div>
+          <div class="field">
+            <label for="roomHeight" id="roomHeightLabel">Ceiling height (m)</label>
+            <input type="number" id="roomHeight" value="2.4" min="2" max="6" step="0.1">
+          </div>
+
+          <h3 style="margin-top:28px;">Screen</h3>
+          <div class="field">
+            <label for="screenBorder" id="screenBorderLabel">Screen border / bezel, each side (m)</label>
+            <input type="number" id="screenBorder" value="0.05" min="0" max="0.3" step="0.01">
+            <div class="hint">Most fixed-frame screens have a bezel — this adds to the screen's physical footprint on the wall.</div>
+          </div>
+
+          <h3 style="margin-top:28px;">Screen height</h3>
+          <p class="hint" style="margin-top:0;">There's no single "correct" mounting height — it depends on your seating and chair height. The Wall View diagram below shows a recommended range band; drag the screen anywhere within (or outside) it.</p>
+          <input type="hidden" id="floorMargin" value="0.15">
+          <input type="hidden" id="ceilingMargin" value="0.1">
+        </div>
+
+        <div class="calc-visual">
+          <div id="bestCard" class="best-card"></div>
+
+          <div class="diagram-pair">
+            <div class="diagram-col">
+              <div class="diagram-heading">Depth view <span>— throw distance</span></div>
+              <svg id="beamSvg" class="beam-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+            <div class="diagram-col">
+              <div class="diagram-heading">Wall view <span>— screen placement</span></div>
+              <svg id="wallSvg" class="beam-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+          </div>
+          <p class="drag-hint">Drag the projector or the screen to try other positions. Click any &#10003; below to preview that combination.</p>
+
+          <div class="diagram-heading" style="margin-top:20px;">All combinations <span>— screen size &times; aspect &times; throw type</span></div>
+          <div id="comboTableWrap" class="combo-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="slot">Ad slot — leaderboard (728×90 / responsive)</div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <p>© <span id="year"></span> MyCinemaRoom.</p>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../js/room-fit.js"></script>
+</body>
+</html>

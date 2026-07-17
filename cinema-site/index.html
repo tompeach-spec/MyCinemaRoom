@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyCinemaRoom — Turn Your Room Into a Home Cinema</title>
+<meta name="description" content="Have a room and want a home cinema? Find out what actually fits, what gear you need, and what it costs — free tools, no sign-up.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo">MYCINEMA<span>ROOM</span></div>
+    <nav class="main">
+      <a href="pages/room-layout.html">1. Room Fit</a>
+      <a href="#calculator">2. Throw Distance</a>
+      <a href="pages/cost-calculator.html">3. Gear &amp; Budget</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ OPENING: THE JOURNEY ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Turn any room into a home cinema</div>
+      <h1>Have a room.<br>Want a cinema.<br>Here's exactly what to do.</h1>
+      <p class="lede">Tell us your room and we'll show you what screen and projector setup actually fits, what gear you need, and what it costs — before you spend a cent.</p>
+
+      <a href="pages/room-layout.html" class="btn primary" style="margin-top:8px;">Start with your room &rarr;</a>
+
+      <div class="journey-strip">
+        <a href="pages/room-layout.html" class="journey-step">
+          <span class="journey-num">01</span>
+          <span class="journey-status live">Live</span>
+          <h3>Check your room</h3>
+          <p>Will a screen and projector actually fit? See every size and throw type that works.</p>
+        </a>
+        <a href="#calculator" class="journey-step">
+          <span class="journey-num">02</span>
+          <span class="journey-status live">Live</span>
+          <h3>Dial in the mount</h3>
+          <p>Already know your screen size? Get the exact projector distance for it.</p>
+        </a>
+        <a href="#roadmap" class="journey-step">
+          <span class="journey-num">03</span>
+          <span class="journey-status">Next</span>
+          <h3>Get your gear list</h3>
+          <p>The specific projector, screen, speakers, and mount for your space and budget.</p>
+        </a>
+        <a href="#roadmap" class="journey-step">
+          <span class="journey-num">04</span>
+          <span class="journey-status">Planned</span>
+          <h3>Build it right</h3>
+          <p>Acoustic treatment, cable runs, and calibration — the finishing steps.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HERO + LIVE CALCULATOR ============ -->
+  <section class="hero" id="calculator" style="padding-top:24px;">
+    <div class="wrap">
+      <div class="eyebrow">Step 02 — Live</div>
+      <h1 style="font-size:clamp(1.8rem, 3.5vw, 2.6rem);">Already know your screen size?<br>Get the exact mounting distance.</h1>
+      <p class="lede">Enter your screen size and your projector's throw ratio to get the minimum, maximum, and recommended mounting distance — instantly, no sign-up.</p>
+
+      <div class="calc-shell">
+        <div class="calc-inputs">
+          <h3>Units</h3>
+          <div class="unit-toggle">
+            <button id="unitFt" class="active">Feet</button>
+            <button id="unitM">Meters</button>
+          </div>
+
+          <h3 style="margin-top:28px;">Screen</h3>
+          <div class="field">
+            <label for="screenSize">Screen size</label>
+            <select id="screenSize"></select>
+          </div>
+          <div class="field" id="customSizeField" style="display:none;">
+            <label for="diagonal">Custom diagonal (inches)</label>
+            <input type="number" id="diagonal" value="120" min="20" max="400" step="1">
+          </div>
+          <div class="field">
+            <label>Aspect ratio</label>
+            <div class="unit-toggle" style="width:100%;">
+              <button id="aspect169" class="active" style="flex:1;">16:9</button>
+              <button id="aspectScope" style="flex:1;">2.35:1</button>
+            </div>
+          </div>
+
+          <h3 style="margin-top:28px;">Projector</h3>
+          <div class="field">
+            <label for="preset">Throw type</label>
+            <select id="preset"></select>
+            <div class="hint" id="presetHint"></div>
+          </div>
+          <div class="field" id="customRatioFields" style="display:none; grid-template-columns:1fr 1fr; gap:12px;">
+            <div>
+              <label for="ratioMin">Min ratio</label>
+              <input type="number" id="ratioMin" value="1.3" step="0.01">
+            </div>
+            <div>
+              <label for="ratioMax">Max ratio</label>
+              <input type="number" id="ratioMax" value="2.2" step="0.01">
+            </div>
+            <div class="hint" style="grid-column:1/-1;">Find this in your projector's spec sheet — usually listed as "throw ratio".</div>
+          </div>
+        </div>
+
+        <div class="calc-visual">
+          <svg id="beamSvg" class="beam-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet"></svg>
+          <p class="drag-hint">Drag the projector to test any mounting position within range. Diagram is schematic — distance and screen height use different scales.</p>
+
+          <div class="results">
+            <div class="results-row">
+              <div class="result-card">
+                <div class="label">Screen width</div>
+                <div class="value" id="resWidth">—</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Screen height</div>
+                <div class="value" id="resHeight">—</div>
+              </div>
+            </div>
+            <div class="results-row">
+              <div class="result-card">
+                <div class="label">Closest mount</div>
+                <div class="value" id="resMin">—</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Furthest mount</div>
+                <div class="value" id="resMax">—</div>
+              </div>
+              <div class="result-card highlight">
+                <div class="label" id="recLabel">Recommended</div>
+                <div class="value" id="resRec">—</div>
+              </div>
+            </div>
+            <div class="results-row">
+              <div class="result-card note-card">
+                <div class="label">Note</div>
+                <div class="value mono" style="font-size:0.72rem; color:var(--text-dim); font-weight:400;" id="roomNote"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ad slot — leaderboard, below the fold of the primary tool so it never
+       interrupts someone mid-calculation -->
+  <div class="wrap">
+    <div class="slot">Ad slot — leaderboard (728×90 / responsive)</div>
+  </div>
+
+  <!-- ============ TOOL GRID ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The toolkit</div>
+        <h2>Everything between "I have a room" and "I have a cinema"</h2>
+      </div>
+      <div class="tool-grid">
+        <div class="tool-card">
+          <span class="tag live">Live</span>
+          <h3 class="name"><a href="pages/room-layout.html" style="color:inherit; text-decoration:none;">1. Room fit finder</a></h3>
+          <p>Enter your room's width, depth, and height — see every screen size and throw type that will actually fit.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tag live">Live</span>
+          <h3 class="name">2. Throw distance calculator</h3>
+          <p>Already picked a screen size? Match it to your projector's throw ratio and get exact mounting distances.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tag">Next</span>
+          <h3 class="name">3. Gear &amp; budget guide</h3>
+          <p>The specific projector, screen, speakers, and mount for your space — with real prices, by budget tier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="divider-top" id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Build log</div>
+        <h2>How this site gets built, in order</h2>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-item done">
+          <div class="num">01</div>
+          <div>
+            <h3 class="name">Room fit finder <span class="status-pill live">Live</span></h3>
+            <p>Enter room width, depth, and ceiling height — see every screen size and throw type combination that's actually installable. The real starting point: figure out what's possible before picking anything.</p>
+          </div>
+        </div>
+        <div class="roadmap-item done">
+          <div class="num">02</div>
+          <div>
+            <h3 class="name">Throw distance calculator <span class="status-pill live">Live</span></h3>
+            <p>For once you've settled on a screen size — dials in the exact projector mounting distance.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="num">03</div>
+          <div>
+            <h3 class="name">Gear &amp; budget guide <span class="status-pill">Next</span></h3>
+            <p>Takes the screen size and throw type from the tools above and turns them into an actual shopping list — specific projector, screen, speakers, and mount, at budget / mid / premium tiers, with affiliate links to real products and a running total cost.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="num">04</div>
+          <div>
+            <h3 class="name">Acoustic treatment guide <span class="status-pill">Planned</span></h3>
+            <p>Panel placement and coverage estimator based on room volume — the last step between "gear arrives" and "it actually sounds right."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MONETISATION NOTE (transparent, low-key) ============ -->
+  <section class="divider-top">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How this site pays for itself</div>
+        <h2>Free tools, funded by ads and referral links</h2>
+        <p style="margin-top:14px;">Every calculator on this site is free to use. Running costs are covered by display ads and affiliate links to gear we'd actually recommend — if you buy through one of those links, we may earn a small commission at no extra cost to you.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <p>© <span id="year"></span> MyCinemaRoom. Built for people planning their own cinema room.</p>
+    <p>Contains affiliate links. See our disclosure.</p>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="js/throw-calculator.js"></script>
+</body>
+</html>

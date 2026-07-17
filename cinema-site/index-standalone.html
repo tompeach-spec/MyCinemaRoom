@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyCinemaRoom — Turn Your Room Into a Home Cinema</title>
+<meta name="description" content="Have a room and want a home cinema? Find out what actually fits, what gear you need, and what it costs — free tools, no sign-up.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Subject: home cinema rooms — darkened space, projector bulb
+   glow, velvet seating, screen light. Palette and type are
+   built around that, not a generic tech-site default.
+   ============================================================ */
+:root {
+  /* Colour */
+  --bg: #0b0d12;              /* darkened room */
+  --surface: #14171f;         /* card / panel */
+  --surface-raised: #1c2029;  /* raised card */
+  --border: rgba(237, 234, 227, 0.08);
+  --border-strong: rgba(237, 234, 227, 0.16);
+
+  --amber: #e8a94c;           /* projector bulb glow */
+  --amber-dim: #6b5530;
+  --green: #6fbf8b;           /* fits within the recommended range */
+  --green-dark: #0d1f16;
+  --red: #8c2f39;             /* velvet seat */
+  --red-bright: #b23b48;
+
+  --text: #edeae3;            /* screen-light white */
+  --text-dim: #9aa0b2;
+  --text-faint: #5c6274;
+
+  /* Type */
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  /* Layout */
+  --max-width: 1180px;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(232,169,76,0.08), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(140,47,57,0.10), transparent 55%);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0;
+}
+
+h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+h3 { font-size: 1.05rem; letter-spacing: 0.08em; color: var(--text-dim); }
+
+p { color: var(--text-dim); margin: 0 0 1em; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px 2px rgba(232,169,76,0.6);
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* ---------- Header / Nav ---------- */
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11,13,18,0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+header.site .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.logo {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.logo span { color: var(--amber); }
+
+nav.main { display: flex; gap: 28px; }
+nav.main a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.15s ease;
+}
+nav.main a:hover, nav.main a.active { color: var(--amber); }
+
+@media (max-width: 760px) {
+  nav.main { display: none; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn:hover { border-color: var(--amber); color: var(--amber); }
+.btn.primary {
+  background: var(--amber);
+  color: #1a1305;
+  border-color: var(--amber);
+  font-weight: 600;
+}
+.btn.primary:hover { background: #f2ba64; box-shadow: 0 0 24px rgba(232,169,76,0.35); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 72px 0 40px;
+}
+.hero .kicker { margin-bottom: 18px; }
+.hero h1 { max-width: 780px; }
+.hero .lede {
+  max-width: 560px;
+  font-size: 1.05rem;
+  margin-top: 18px;
+}
+
+/* ---------- Calculator layout ---------- */
+.calc-shell {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+@media (max-width: 880px) {
+  .calc-shell { grid-template-columns: 1fr; }
+}
+
+.calc-inputs {
+  padding: 32px;
+  border-right: 1px solid var(--border);
+}
+@media (max-width: 880px) {
+  .calc-inputs { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+.field { margin-bottom: 22px; }
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.field .hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  margin-top: 6px;
+}
+
+input[type="number"], select {
+  width: 100%;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+input[type="number"]:focus, select:focus {
+  border-color: var(--amber);
+}
+/* Remove the native up/down spinner — cleaner on a dark theme, and this
+   site never needs single-unit increments badly enough to want them. */
+input[type="number"] { -moz-appearance: textfield; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.checkbox-field {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: -8px;
+  margin-bottom: 22px;
+}
+.checkbox-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.checkbox-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+.unit-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.unit-toggle button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.unit-toggle button.active {
+  background: var(--amber);
+  color: #1a1305;
+  font-weight: 600;
+}
+
+.calc-visual {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse 500px 260px at 20% 40%, rgba(232,169,76,0.10), transparent 65%);
+}
+
+.beam-svg { width: 100%; height: auto; touch-action: none; }
+.beam-svg .projector-handle { cursor: grab; }
+.beam-svg .projector-handle:active { cursor: grabbing; }
+.beam-svg .projector-handle .proj-body {
+  transition: filter 0.15s ease;
+}
+.beam-svg .projector-handle:hover .proj-body {
+  filter: drop-shadow(0 0 6px rgba(232,169,76,0.6));
+}
+.beam-svg.dragging .projector-handle .proj-body {
+  filter: drop-shadow(0 0 10px rgba(232,169,76,0.85));
+}
+
+.results {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.results-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px;
+}
+.result-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+.result-card .label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+.result-card .value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--amber);
+  font-weight: 500;
+}
+.result-card.highlight {
+  border-color: rgba(232,169,76,0.4);
+  box-shadow: 0 0 0 1px rgba(232,169,76,0.15) inset;
+}
+.result-card .value.warn { color: var(--red-bright); }
+.result-card.note-card { grid-column: 1 / -1; }
+
+.drag-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  text-align: center;
+  margin: 4px 0 0;
+}
+
+.journey-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+@media (max-width: 900px) {
+  .journey-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .journey-strip { grid-template-columns: 1fr; }
+}
+.journey-step {
+  display: block;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: var(--surface);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.journey-step:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.journey-num {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  color: var(--text-faint);
+  display: block;
+  margin-bottom: 8px;
+}
+.journey-status {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 2px 9px;
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.journey-status.live { color: var(--amber); border-color: rgba(232,169,76,0.4); }
+.journey-step h3 {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 10px 0 6px;
+}
+.journey-step p { font-size: 0.86rem; margin: 0; }
+
+.aspect-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.aspect-toggle-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.diagram-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.diagram-heading {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.diagram-heading span {
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-faint);
+}
+
+/* ---------- Room Fit Finder ---------- */
+.best-card { margin-bottom: 8px; }
+.best-fit-header { margin-bottom: 16px; }
+.best-fit-header .label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.best-fit-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text);
+}
+.empty-note {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  padding: 24px 0;
+}
+
+.combo-table-wrap { margin-top: 24px; overflow-x: auto; }
+.combo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+.combo-table th, .combo-table td {
+  padding: 3px 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.combo-table thead th {
+  color: var(--text-faint);
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding-bottom: 6px;
+}
+.combo-table tbody th {
+  color: var(--text-dim);
+  text-align: left;
+  font-weight: 500;
+}
+.combo-cell {
+  width: 24px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-faint);
+  font-size: 0.74rem;
+  cursor: default;
+  line-height: 1;
+}
+.combo-cell.viable {
+  color: var(--green);
+  cursor: pointer;
+  border-color: rgba(111,191,139,0.3);
+  transition: all 0.15s ease;
+}
+.combo-cell.viable:hover { border-color: var(--green); background: rgba(111,191,139,0.1); }
+.combo-cell.not-viable { color: var(--red-bright); opacity: 0.55; }
+.combo-table tbody th.size-cell {
+  border-right: 1px solid var(--border);
+  vertical-align: middle;
+}
+.combo-table td.aspect-cell {
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  text-align: left;
+}
+.combo-table tr.aspect-row-last td,
+.combo-table tr.aspect-row-last th {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.combo-cell.selected {
+  background: var(--green);
+  color: var(--green-dark);
+  border-color: var(--green);
+  font-weight: 700;
+}
+.combo-cell.viable.has-warning {
+  color: var(--amber);
+  border-color: rgba(232,169,76,0.35);
+}
+.combo-cell.viable.has-warning:hover { border-color: var(--amber); background: rgba(232,169,76,0.1); }
+.combo-cell.selected.has-warning {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #1a1305;
+}
+
+.warn-note {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(178,59,72,0.35);
+  border-radius: var(--radius-sm);
+  background: rgba(178,59,72,0.08);
+  color: var(--text-dim);
+  font-size: 0.82rem;
+}
+
+.beam-svg .wall-screen-handle { cursor: grab; }
+.beam-svg .wall-screen-handle:active { cursor: grabbing; }
+.beam-svg.dragging .wall-screen-handle rect {
+  filter: drop-shadow(0 0 8px rgba(232,169,76,0.6));
+}
+
+/* ---------- Sections ---------- */
+section { padding: 64px 0; }
+section.divider-top { border-top: 1px solid var(--border); }
+
+.section-head { margin-bottom: 36px; max-width: 640px; }
+.section-head h2 { margin-top: 10px; }
+
+/* Tool grid (future apps) */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 880px) { .tool-grid { grid-template-columns: 1fr; } }
+
+.tool-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  background: var(--surface);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+.tool-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.tool-card .tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 3px 10px;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+.tool-card .tag.live { color: var(--amber); border-color: rgba(232,169,76,0.4); }
+.tool-card h3.name {
+  font-family: var(--font-display);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.tool-card p { font-size: 0.92rem; margin-bottom: 0; }
+
+/* Roadmap - a genuine build sequence, numbering carries real info */
+.roadmap {
+  display: grid;
+  gap: 0;
+}
+.roadmap-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+.roadmap-item:last-child { border-bottom: 1px solid var(--border); }
+.roadmap-item .num {
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+  font-size: 1.1rem;
+  padding-top: 2px;
+}
+.roadmap-item.done .num { color: var(--amber); }
+.roadmap-item h3.name {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.05rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-dim);
+  margin-left: 10px;
+}
+.status-pill.live { color: var(--amber); border-color: rgba(232,169,76,0.4); }
+
+/* Ad / affiliate placeholder blocks (clearly marked, non-intrusive) */
+.slot {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  text-align: center;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+footer.site {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  margin-top: 40px;
+}
+footer.site p { font-size: 0.82rem; color: var(--text-faint); margin: 0; }
+footer.site .cols {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo">MYCINEMA<span>ROOM</span></div>
+    <nav class="main">
+      <a href="pages/room-layout.html">1. Room Fit</a>
+      <a href="#calculator">2. Throw Distance</a>
+      <a href="pages/cost-calculator.html">3. Gear &amp; Budget</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ OPENING: THE JOURNEY ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Turn any room into a home cinema</div>
+      <h1>Have a room.<br>Want a cinema.<br>Here's exactly what to do.</h1>
+      <p class="lede">Tell us your room and we'll show you what screen and projector setup actually fits, what gear you need, and what it costs — before you spend a cent.</p>
+
+      <a href="pages/room-layout.html" class="btn primary" style="margin-top:8px;">Start with your room &rarr;</a>
+
+      <div class="journey-strip">
+        <a href="pages/room-layout.html" class="journey-step">
+          <span class="journey-num">01</span>
+          <span class="journey-status live">Live</span>
+          <h3>Check your room</h3>
+          <p>Will a screen and projector actually fit? See every size and throw type that works.</p>
+        </a>
+        <a href="#calculator" class="journey-step">
+          <span class="journey-num">02</span>
+          <span class="journey-status live">Live</span>
+          <h3>Dial in the mount</h3>
+          <p>Already know your screen size? Get the exact projector distance for it.</p>
+        </a>
+        <a href="#roadmap" class="journey-step">
+          <span class="journey-num">03</span>
+          <span class="journey-status">Next</span>
+          <h3>Get your gear list</h3>
+          <p>The specific projector, screen, speakers, and mount for your space and budget.</p>
+        </a>
+        <a href="#roadmap" class="journey-step">
+          <span class="journey-num">04</span>
+          <span class="journey-status">Planned</span>
+          <h3>Build it right</h3>
+          <p>Acoustic treatment, cable runs, and calibration — the finishing steps.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HERO + LIVE CALCULATOR ============ -->
+  <section class="hero" id="calculator" style="padding-top:24px;">
+    <div class="wrap">
+      <div class="eyebrow">Step 02 — Live</div>
+      <h1 style="font-size:clamp(1.8rem, 3.5vw, 2.6rem);">Already know your screen size?<br>Get the exact mounting distance.</h1>
+      <p class="lede">Enter your screen size and your projector's throw ratio to get the minimum, maximum, and recommended mounting distance — instantly, no sign-up.</p>
+
+      <div class="calc-shell">
+        <div class="calc-inputs">
+          <h3>Units</h3>
+          <div class="unit-toggle">
+            <button id="unitFt" class="active">Feet</button>
+            <button id="unitM">Meters</button>
+          </div>
+
+          <h3 style="margin-top:28px;">Screen</h3>
+          <div class="field">
+            <label for="screenSize">Screen size</label>
+            <select id="screenSize"></select>
+          </div>
+          <div class="field" id="customSizeField" style="display:none;">
+            <label for="diagonal">Custom diagonal (inches)</label>
+            <input type="number" id="diagonal" value="120" min="20" max="400" step="1">
+          </div>
+          <div class="field">
+            <label>Aspect ratio</label>
+            <div class="unit-toggle" style="width:100%;">
+              <button id="aspect169" class="active" style="flex:1;">16:9</button>
+              <button id="aspectScope" style="flex:1;">2.35:1</button>
+            </div>
+          </div>
+
+          <h3 style="margin-top:28px;">Projector</h3>
+          <div class="field">
+            <label for="preset">Throw type</label>
+            <select id="preset"></select>
+            <div class="hint" id="presetHint"></div>
+          </div>
+          <div class="field" id="customRatioFields" style="display:none; grid-template-columns:1fr 1fr; gap:12px;">
+            <div>
+              <label for="ratioMin">Min ratio</label>
+              <input type="number" id="ratioMin" value="1.3" step="0.01">
+            </div>
+            <div>
+              <label for="ratioMax">Max ratio</label>
+              <input type="number" id="ratioMax" value="2.2" step="0.01">
+            </div>
+            <div class="hint" style="grid-column:1/-1;">Find this in your projector's spec sheet — usually listed as "throw ratio".</div>
+          </div>
+        </div>
+
+        <div class="calc-visual">
+          <svg id="beamSvg" class="beam-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet"></svg>
+          <p class="drag-hint">Drag the projector to test any mounting position within range. Diagram is schematic — distance and screen height use different scales.</p>
+
+          <div class="results">
+            <div class="results-row">
+              <div class="result-card">
+                <div class="label">Screen width</div>
+                <div class="value" id="resWidth">—</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Screen height</div>
+                <div class="value" id="resHeight">—</div>
+              </div>
+            </div>
+            <div class="results-row">
+              <div class="result-card">
+                <div class="label">Closest mount</div>
+                <div class="value" id="resMin">—</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Furthest mount</div>
+                <div class="value" id="resMax">—</div>
+              </div>
+              <div class="result-card highlight">
+                <div class="label" id="recLabel">Recommended</div>
+                <div class="value" id="resRec">—</div>
+              </div>
+            </div>
+            <div class="results-row">
+              <div class="result-card note-card">
+                <div class="label">Note</div>
+                <div class="value mono" style="font-size:0.72rem; color:var(--text-dim); font-weight:400;" id="roomNote"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ad slot — leaderboard, below the fold of the primary tool so it never
+       interrupts someone mid-calculation -->
+  <div class="wrap">
+    <div class="slot">Ad slot — leaderboard (728×90 / responsive)</div>
+  </div>
+
+  <!-- ============ TOOL GRID ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The toolkit</div>
+        <h2>Everything between "I have a room" and "I have a cinema"</h2>
+      </div>
+      <div class="tool-grid">
+        <div class="tool-card">
+          <span class="tag live">Live</span>
+          <h3 class="name"><a href="pages/room-layout.html" style="color:inherit; text-decoration:none;">1. Room fit finder</a></h3>
+          <p>Enter your room's width, depth, and height — see every screen size and throw type that will actually fit.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tag live">Live</span>
+          <h3 class="name">2. Throw distance calculator</h3>
+          <p>Already picked a screen size? Match it to your projector's throw ratio and get exact mounting distances.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tag">Next</span>
+          <h3 class="name">3. Gear &amp; budget guide</h3>
+          <p>The specific projector, screen, speakers, and mount for your space — with real prices, by budget tier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="divider-top" id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Build log</div>
+        <h2>How this site gets built, in order</h2>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-item done">
+          <div class="num">01</div>
+          <div>
+            <h3 class="name">Room fit finder <span class="status-pill live">Live</span></h3>
+            <p>Enter room width, depth, and ceiling height — see every screen size and throw type combination that's actually installable. The real starting point: figure out what's possible before picking anything.</p>
+          </div>
+        </div>
+        <div class="roadmap-item done">
+          <div class="num">02</div>
+          <div>
+            <h3 class="name">Throw distance calculator <span class="status-pill live">Live</span></h3>
+            <p>For once you've settled on a screen size — dials in the exact projector mounting distance.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="num">03</div>
+          <div>
+            <h3 class="name">Gear &amp; budget guide <span class="status-pill">Next</span></h3>
+            <p>Takes the screen size and throw type from the tools above and turns them into an actual shopping list — specific projector, screen, speakers, and mount, at budget / mid / premium tiers, with affiliate links to real products and a running total cost.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="num">04</div>
+          <div>
+            <h3 class="name">Acoustic treatment guide <span class="status-pill">Planned</span></h3>
+            <p>Panel placement and coverage estimator based on room volume — the last step between "gear arrives" and "it actually sounds right."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MONETISATION NOTE (transparent, low-key) ============ -->
+  <section class="divider-top">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How this site pays for itself</div>
+        <h2>Free tools, funded by ads and referral links</h2>
+        <p style="margin-top:14px;">Every calculator on this site is free to use. Running costs are covered by display ads and affiliate links to gear we'd actually recommend — if you buy through one of those links, we may earn a small commission at no extra cost to you.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <p>© <span id="year"></span> MyCinemaRoom. Built for people planning their own cinema room.</p>
+    <p>Contains affiliate links. See our disclosure.</p>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>
+/* ============================================================
+   THROW DISTANCE CALCULATOR
+   throw distance = throw ratio × screen width
+   screen width (from diagonal) = diagonal × w / sqrt(w² + h²)
+   ============================================================ */
+
+const ASPECTS = {
+  "16:9":   { w: 16,   h: 9   , label: "16:9 — movies, TV & streaming" },
+  "2.35:1": { w: 2.35, h: 1   , label: "2.35:1 — cinemascope / \"scope\"" }
+};
+
+const SCREEN_SIZES = [
+  { value: "100", label: '100" — small / cozy media room' },
+  { value: "110", label: '110"' },
+  { value: "120", label: '120" — most popular home cinema size' },
+  { value: "135", label: '135"' },
+  { value: "150", label: '150" — dedicated theater room' },
+  { value: "165", label: '165"' },
+  { value: "180", label: '180" — large dedicated theater' },
+  { value: "200", label: '200"+ — very large / commercial-style room' },
+  { value: "custom", label: "Custom size…" }
+];
+
+const THROW_PRESETS = {
+  custom:  { min: null, max: null, label: "Custom (enter exact ratio)" },
+  ultra:   { min: 0.25, max: 0.5,  label: "Ultra short throw — ratio 0.25:1–0.5:1" },
+  short:   { min: 0.6,  max: 1.0,  label: "Short throw — ratio 0.6:1–1.0:1" },
+  standard:{ min: 1.3,  max: 2.2,  label: "Standard throw — ratio 1.3:1–2.2:1" },
+  long:    { min: 2.2,  max: 4.0,  label: "Long throw — ratio 2.2:1–4.0:1" }
+};
+
+let unit = "ft"; // ft | m
+let aspectKey = "16:9"; // default aspect, switchable via the results-area toggle
+let customPosIn = null; // set when the user drags the projector; cleared on any input change
+
+// Cached geometry from the last draw, used to convert drag positions back to inches
+let geo = null;
+
+const $ = (id) => document.getElementById(id);
+
+function populateSelects() {
+  const sizeSel = $("screenSize");
+  SCREEN_SIZES.forEach((s) => {
+    const opt = document.createElement("option");
+    opt.value = s.value;
+    opt.textContent = s.label;
+    sizeSel.appendChild(opt);
+  });
+
+  const presetSel = $("preset");
+  Object.entries(THROW_PRESETS).forEach(([key, val]) => {
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = val.label;
+    presetSel.appendChild(opt);
+  });
+  presetSel.value = "standard";
+}
+
+function setAspect(newAspect) {
+  aspectKey = newAspect;
+  $("aspect169").classList.toggle("active", aspectKey === "16:9");
+  $("aspectScope").classList.toggle("active", aspectKey === "2.35:1");
+  calculate();
+}
+
+function handleScreenSizeChange() {
+  const val = $("screenSize").value;
+  const customField = $("customSizeField");
+  if (val === "custom") {
+    customField.style.display = "block";
+  } else {
+    customField.style.display = "none";
+    $("diagonal").value = val;
+  }
+  calculate();
+}
+
+function applyPreset() {
+  const preset = THROW_PRESETS[$("preset").value];
+  const customFields = $("customRatioFields");
+  if ($("preset").value === "custom") {
+    customFields.style.display = "grid";
+  } else {
+    customFields.style.display = "none";
+    $("ratioMin").value = preset.min;
+    $("ratioMax").value = preset.max;
+  }
+  calculate();
+}
+
+function setUnit(newUnit) {
+  unit = newUnit;
+  $("unitFt").classList.toggle("active", unit === "ft");
+  $("unitM").classList.toggle("active", unit === "m");
+  calculate(false);
+}
+
+function calculate(resetDrag = true) {
+  if (resetDrag) customPosIn = null;
+
+  const diagonalIn = parseFloat($("diagonal").value) || 0;
+  const aspect = ASPECTS[aspectKey];
+  const ratioMin = parseFloat($("ratioMin").value) || 0;
+  const ratioMax = parseFloat($("ratioMax").value) || 0;
+
+  const widthIn = diagonalIn * (aspect.w / Math.sqrt(aspect.w ** 2 + aspect.h ** 2));
+  const heightIn = widthIn * (aspect.h / aspect.w);
+
+  const throwMinIn = ratioMin * widthIn;
+  const throwMaxIn = ratioMax * widthIn;
+  const throwRecIn = (throwMinIn + throwMaxIn) / 2;
+  const effectiveIn = customPosIn !== null ? customPosIn : throwRecIn;
+
+  const convert = (inches) => unit === "ft" ? inches / 12 : inches * 0.0254;
+  const unitLabel = unit === "ft" ? "ft" : "m";
+
+  $("resWidth").textContent = `${convert(widthIn).toFixed(2)} ${unitLabel}`;
+  $("resMin").textContent = `${convert(throwMinIn).toFixed(2)} ${unitLabel}`;
+  $("resMax").textContent = `${convert(throwMaxIn).toFixed(2)} ${unitLabel}`;
+  $("resRec").textContent = `${convert(effectiveIn).toFixed(2)} ${unitLabel}`;
+  $("resHeight").textContent = `${convert(heightIn).toFixed(2)} ${unitLabel}`;
+  $("recLabel").textContent = customPosIn !== null ? "Your position" : "Recommended";
+
+  const presetHint = $("presetHint");
+  if (presetHint) {
+    presetHint.textContent =
+      `Ratio ${ratioMin.toFixed(2)}:1–${ratioMax.toFixed(2)}:1 — a ratio, not a distance. ` +
+      `On your ${diagonalIn}" screen that works out to ${convert(throwMinIn).toFixed(2)}–${convert(throwMaxIn).toFixed(2)} ${unitLabel} (see results →).`;
+  }
+
+  const roomWidthNote = $("roomNote");
+  if (roomWidthNote) {
+    roomWidthNote.textContent =
+      `Screen: ${convert(widthIn).toFixed(2)}${unitLabel} wide × ${convert(heightIn).toFixed(2)}${unitLabel} high. ` +
+      `Mount anywhere from ${convert(throwMinIn).toFixed(2)}${unitLabel} to ${convert(throwMaxIn).toFixed(2)}${unitLabel} back — drag the projector above to try a spot.`;
+  }
+
+  drawBeam(throwMinIn, throwMaxIn, effectiveIn, widthIn, heightIn, unitLabel, convert, $("preset").value);
+}
+
+function drawBeam(minIn, maxIn, recIn, widthIn, heightIn, unitLabel, convert, presetKey) {
+  const svg = $("beamSvg");
+  if (!svg) return;
+
+  // Side-elevation schematic. The screen is fixed on the right.
+  // Distance markers (MIN/MAX bracket) live along the TOP of the image;
+  // the projector sits mid-frame on the beam, draggable between the two
+  // bracket ends, with the bottom kept clear for the screen label/floor.
+  const vbW = 640, vbH = 360;
+  const padLeft = 60, padRight = 170;
+  const screenX = vbW - padRight;
+  const centerY = 205;
+
+  // Fixed reference scale: calibrated to the longest realistic throw
+  // (4.0x screen width, the top of our "long throw" preset) so every
+  // projector type is plotted on the SAME ruler. Previously each preset
+  // auto-stretched its own max to fill the canvas, which made an
+  // ultra-short throw and a long throw look identically wide — this way
+  // ultra-short genuinely renders close to the screen, and only a true
+  // long-throw setup uses the full depth of the room.
+  const REFERENCE_MAX_RATIO = 4.0;
+  const referenceMaxIn = Math.max(maxIn, REFERENCE_MAX_RATIO * widthIn);
+  const hScale = (screenX - padLeft) / referenceMaxIn;
+
+  const minX = screenX - minIn * hScale;   // closer to the screen
+  const maxX = screenX - maxIn * hScale;   // furthest from the screen
+  const recX = screenX - recIn * hScale;   // current projector position
+
+  const vScale = 2.2;
+  let halfH = (heightIn * vScale) / 2;
+  halfH = Math.max(28, Math.min(halfH, 85));
+
+  const fmt = (inches) => `${convert(inches).toFixed(2)} ${unitLabel}`;
+
+  // Top measurement zone
+  const bracketY = 74;
+  const valueY = 30;
+  const nameY = 46;
+
+  // Bottom zone
+  const floorY = centerY + halfH + 40;
+  const screenLabelY = floorY + 18;
+
+  // Ultra-short throw projectors sit low on a console near the screen,
+  // not at screen-center height like a ceiling/shelf mount used by the
+  // other throw types.
+  const projectorY = presetKey === "ultra" ? floorY - 14 : centerY;
+
+  // Keep geometry available for drag-to-inches conversion
+  geo = { minIn, maxIn, hScale, screenX, centerY, halfH, projectorY };
+
+  // Always sync the viewBox to what we actually draw — a hardcoded
+  // mismatch here was the cause of larger screens clipping at the bottom.
+  svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#e8a94c" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#e8a94c" stop-opacity="0.04"/>
+      </linearGradient>
+    </defs>
+
+    <!-- floor line -->
+    <line x1="${padLeft - 20}" y1="${floorY}" x2="${screenX + 20}" y2="${floorY}"
+      stroke="#242938" stroke-width="1" />
+
+    <!-- faint guide beams: image still fills the screen at min/max mount points -->
+    <polygon points="${minX},${projectorY} ${screenX},${centerY - halfH} ${screenX},${centerY + halfH}"
+      fill="none" stroke="#3a3f4d" stroke-width="1" stroke-dasharray="2 3" />
+    <polygon points="${maxX},${projectorY} ${screenX},${centerY - halfH} ${screenX},${centerY + halfH}"
+      fill="none" stroke="#3a3f4d" stroke-width="1" stroke-dasharray="2 3" />
+
+    <!-- main beam, follows the current (draggable) projector position -->
+    <polygon id="mainBeam" points="${recX},${projectorY} ${screenX},${centerY - halfH} ${screenX},${centerY + halfH}"
+      fill="url(#beamGrad)" />
+
+    <!-- screen -->
+    <rect x="${screenX - 4}" y="${centerY - halfH}" width="8" height="${halfH * 2}" fill="#edeae3" rx="2" />
+    <text x="${screenX}" y="${screenLabelY}" fill="#5c6274" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">SCREEN</text>
+    <text x="${screenX + 16}" y="${centerY - 6}" fill="#e8a94c" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" text-anchor="start">${fmt(widthIn)}</text>
+    <text x="${screenX + 16}" y="${centerY + 10}" fill="#e8a94c" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" text-anchor="start">× ${fmt(heightIn)}</text>
+
+    <!-- mounting-range bracket along the top -->
+    <line x1="${maxX}" y1="${bracketY}" x2="${minX}" y2="${bracketY}" stroke="#5c6274" stroke-width="1.5" />
+    <line x1="${maxX}" y1="${bracketY - 6}" x2="${maxX}" y2="${bracketY + 6}" stroke="#5c6274" stroke-width="1.5" />
+    <line x1="${minX}" y1="${bracketY - 6}" x2="${minX}" y2="${bracketY + 6}" stroke="#5c6274" stroke-width="1.5" />
+
+    ${(minX - maxX) < 90
+      ? `<text x="${(minX + maxX) / 2}" y="${nameY}" fill="#9aa0b2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">MIN–MAX</text>
+         <text x="${(minX + maxX) / 2}" y="${valueY}" fill="#9aa0b2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">${fmt(minIn)}–${fmt(maxIn)}</text>`
+      : `<text x="${maxX}" y="${nameY}" fill="#9aa0b2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">MAX</text>
+         <text x="${maxX}" y="${valueY}" fill="#9aa0b2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">${fmt(maxIn)}</text>
+         <text x="${minX}" y="${nameY}" fill="#9aa0b2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">MIN</text>
+         <text x="${minX}" y="${valueY}" fill="#9aa0b2" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">${fmt(minIn)}</text>`
+    }
+
+    <!-- draggable projector group: everything below is in LOCAL coords,
+         positioned via the group's transform so a drag only needs to
+         update one attribute plus the beam polygon and a couple of labels -->
+    <g id="projectorGroup" class="projector-handle" transform="translate(${recX},0)">
+      <line x1="0" y1="${bracketY + 8}" x2="0" y2="${projectorY - 14}" stroke="#b23b48" stroke-width="1.5" />
+      <text id="posName" x="0" y="${nameY + 28}" fill="#e2828d" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">${customPosLabel()}</text>
+      <text id="posValue" x="0" y="${valueY + 28}" fill="#e2828d" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">${fmt(recIn)}</text>
+      <circle cx="0" cy="${projectorY}" r="20" fill="transparent" />
+      <rect class="proj-body" x="-12" y="${projectorY - 12}" width="24" height="24" rx="4" fill="#1c2029" stroke="#e8a94c" stroke-width="1.5"/>
+      <circle cx="0" cy="${projectorY}" r="4" fill="#e8a94c" />
+      <text x="0" y="${Math.min(projectorY + 34, floorY - 4)}" fill="#5c6274" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">DRAG ME</text>
+    </g>
+  `;
+
+  attachDragHandlers(svg);
+}
+
+function customPosLabel() {
+  return customPosIn !== null ? "YOU" : "REC";
+}
+
+// Convert a pointer event's clientX into the SVG's own user-space X,
+// accounting for however the browser has scaled/positioned the element.
+function clientXToSvgX(svg, clientX) {
+  const pt = svg.createSVGPoint();
+  pt.x = clientX;
+  pt.y = 0;
+  const ctm = svg.getScreenCTM();
+  if (!ctm) return 0;
+  return pt.matrixTransform(ctm.inverse()).x;
+}
+
+function updateProjectorPosition(newIn) {
+  if (!geo) return;
+  const { minIn, maxIn, hScale, screenX, centerY, halfH, projectorY } = geo;
+  const clamped = Math.max(minIn, Math.min(maxIn, newIn));
+  const x = screenX - clamped * hScale;
+
+  const group = $("projectorGroup");
+  const beam = $("mainBeam");
+  if (!group || !beam) return;
+
+  group.setAttribute("transform", `translate(${x},0)`);
+  beam.setAttribute("points",
+    `${x},${projectorY} ${screenX},${centerY - halfH} ${screenX},${centerY + halfH}`
+  );
+
+  const convert = unit === "ft" ? (inches) => inches / 12 : (inches) => inches * 0.0254;
+  const unitLabel = unit === "ft" ? "ft" : "m";
+
+  customPosIn = clamped;
+
+  const posValue = $("posValue");
+  if (posValue) posValue.textContent = `${convert(clamped).toFixed(2)} ${unitLabel}`;
+  const posName = $("posName");
+  if (posName) posName.textContent = "YOU";
+
+  $("resRec").textContent = `${convert(clamped).toFixed(2)} ${unitLabel}`;
+  $("recLabel").textContent = "Your position";
+}
+
+function attachDragHandlers(svg) {
+  const group = $("projectorGroup");
+  if (!group) return;
+
+  let dragging = false;
+
+  const onPointerMove = (e) => {
+    if (!dragging || !geo) return;
+    const localX = clientXToSvgX(svg, e.clientX);
+    const newIn = (geo.screenX - localX) / geo.hScale;
+    updateProjectorPosition(newIn);
+  };
+
+  const onPointerUp = () => {
+    dragging = false;
+    svg.classList.remove("dragging");
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", onPointerUp);
+  };
+
+  group.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    dragging = true;
+    svg.classList.add("dragging");
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  populateSelects();
+  $("screenSize").value = "120";
+  handleScreenSizeChange();
+  $("preset").value = "standard";
+  applyPreset();
+
+  ["diagonal", "ratioMin", "ratioMax"].forEach((id) => {
+    $(id).addEventListener("input", calculate);
+    $(id).addEventListener("change", calculate);
+  });
+  $("screenSize").addEventListener("change", handleScreenSizeChange);
+  $("preset").addEventListener("change", applyPreset);
+  $("unitFt").addEventListener("click", () => setUnit("ft"));
+  $("unitM").addEventListener("click", () => setUnit("m"));
+  $("aspect169").addEventListener("click", () => setAspect("16:9"));
+  $("aspectScope").addEventListener("click", () => setAspect("2.35:1"));
+
+  calculate();
+});
+
+</script>
+</body>
+</html>
